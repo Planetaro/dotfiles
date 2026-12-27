@@ -1,0 +1,36 @@
+{
+  "$schema": "https://github.com",
+  "logo": {
+    "source": "/home/manatavr/Pictures/Wallpapers/ascii.png",
+    "type": "kitty-icat",
+    "width": 25,  // Бажана ширина картинки (кількість символів)
+    "height": 15, // Обов'язково! Висота картинки в рядках термінала
+    "padding": {
+      "right": 4, // Кількість символів пустки між картинкою та текстом
+      "left": 0   // Відступ картинки від лівого краю екрана
+    }
+  },
+
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "display",
+    "de",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "battery",
+    "colors"
+  ]
+}
+

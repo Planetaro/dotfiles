@@ -1,0 +1,402 @@
+#    _ ____                                ____        
+#   (_)_  /  _    ____ _    _______  ___  / _(_)__ _   
+#  / //_ <  | |/|/ /  ' \  / __/ _ \/ _ \/ _/ / _ `/   
+# /_/____/  |__,__/_/_/_/  \__/\___/_//_/_//_/\_, /    
+#    __               __              __     /___/     
+#   / /  __ __  ___  / /__ ____  ___ / /____ _         
+#  / _ \/ // / / _ \/ / _ `/ _ \/ -_) __/ _ `/         
+# /_.__/\_, / / .__/_/\_,_/_//_/\__/\__/\_,_/          
+#      /___/ /_/                                       
+
+#===================================(BASE)===================================
+#MOD Key
+set $mod Mod4
+
+# reload the configuration file
+bindsym $mod+Shift+c reload
+
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+Shift+r restart
+
+# exit i3 (logs you out of your X session)
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+
+#==================================(BASE END)==================================
+
+
+#===============================(THEME CHANGING)===============================
+
+# Start XDG autostart .desktop files using dex. See also
+
+# https://wiki.archlinux.org/index.php/XDG_Autostart
+exec --no-startup-id dex --autostart --environment i3
+
+# Theme changer
+exec_always --no-startup-id xsettingsd
+exec --no-startup-id dbus-update-activation-environment --all
+exec --no-startup-id /usr/lib/xdg-desktop-portal &
+
+# Обманюємо портали, вдаючи, що i3 — це GNOME
+exec --no-startup-id systemctl --user import-environment XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+exec --no-startup-id dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_TYPE=x11
+
+# Запуск самого порталу
+exec --no-startup-id /usr/lib/xdg-desktop-portal &
+
+#================================(THEME CHANGING END)=================================
+
+#=====================================(AUTOSTART)=====================================
+#Wallpaper
+#exec_always feh --bg-fill /home/manatavr/Pictures/Wallpapers/aqua.jpg
+#exec_always feh --bg-fill /home/manatavr/Pictures/Wallpapers/skullknight.png
+exec_always --no-startup-id feh --bg-scale ~/Pictures/Wallpapers/current_wallpaper
+
+# picom
+exec_always --no-startup-id picom -b
+
+# polybar
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+bindsym $mod+p exec --no-startup-id polybar-msg cmd toggle
+
+# xppen
+#exec_always --no-startup-id xppen
+
+# The combination of xss-lock, nm-applet and pactl is a popular choice, so
+# they are included here as an example. Modify as you see fit.
+
+# xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
+# screen before suspend. Use loginctl lock-session to lock your screen.
+exec_always --no-startup-id xset s on
+exec --no-startup-id sleep 5 && xset s 3000 3000 && xset dpms 3000 3000 3000
+exec_always --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i /home/manatavr/Pictures/Wallpapers/lich.png --nofork
+
+# NetworkManager is the most popular way to manage wireless networks on Linux,
+# and nm-applet is a desktop environment-independent system tray GUI for it.
+#exec --no-startup-id nm-applet
+
+#=====================================(AUTOSTART END)=====================================
+
+
+#=====================================(SCREENSHOT)======================================
+
+# Screenshot Запуск Flameshot у режимі вибору області (на клавішу Print Screen)
+bindsym Print exec --no-startup-id flameshot gui
+
+# Screenshot усього екрана та збереження в авто-директорію (на Shift + Print Screen)
+bindsym Shift+Print exec --no-startup-id flameshot full
+
+# Screenshot усього екрана з копіюванням у буфер обміну (на Ctrl + Print Screen)
+bindsym Control+Print exec --no-startup-id flameshot full -c
+
+#=====================================(SCREENSHOT END)========================================
+
+
+# Switching themes (Polybar, Kitty, Wallpaper)
+bindsym $mod+Shift+t exec --no-startup-id ~/.config/polybar/scripts/switch_themes.sh
+
+#Night light redshift
+bindsym $mod+Shift+n exec --no-startup-id sh -c "killall redshift || redshift &"
+
+# Use pactl to adjust volume in PulseAudio.
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+
+#adjust brightness
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod
+
+# move tiling windows via drag & drop by left-clicking into the title bar,
+# or left-clicking anywhere into the window while holding the floating modifier.
+tiling_drag modifier titlebar
+
+
+#=====================================(PROGRAMS BINDS)=====================================
+
+# start browser
+bindsym $mod+w exec firefox
+
+# START OBSIDIAN
+bindsym $mod+o exec obsidian
+
+# start a terminal											
+bindsym $mod+Return exec kitty
+
+# File manager
+#bindsym $mod+e exec kitty yazi
+bindsym $mod+e exec Thunar
+
+# start signal
+bindsym $mod+Shift+s exec signal-desktop
+
+# start discord
+bindsym $mod+Shift+d exec discord
+
+# start steam
+bindsym $mod+Shift+a exec steam
+
+# kill focused window
+bindsym $mod+Shift+q kill
+
+# start rofi
+bindsym $mod+d exec --no-startup-id rofi -show drun
+
+#=====================================(PROGRAMS BINDS END)=====================================
+
+
+#========================================(WINDOW BINDS)========================================
+# languages 
+exec_always --no-startup-id setxkbmap -layout us,ua -option grp:alt_shift_toggle
+
+# focus
+focus_on_window_activation focus
+
+# change focus
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move focused window
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+semicolon move right
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# split in horizontal orientation
+bindsym $mod+c split h
+
+# split in vertical orientation
+bindsym $mod+v split v
+
+# enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle
+
+#Autotiling
+#exec_always --no-startup-id autotiling -w 1 4 6 7 8 9 10 --limit 10
+#exec_always --no-startup-id python /usr/bin/alternating_layouts.py
+exec_always --no-startup-id i3-autolayout autolayout
+
+# Change container layout (stacked, tabbed, toggle split)
+# Не юзаю стакінг bindsym $mod+z layout stacking
+# (Default tabbed mode)
+#bindsym $mod+a layout tabbed
+# (Autolayout tabbed mode)
+bindsym $mod+a exec i3-autolayout tabmode --file-layout /tmp/i3-autolayout-tabmode.save
+
+bindsym $mod+s layout toggle split
+bindsym $mod+x workspace next
+bindsym $mod+z workspace prev
+# toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# focus the parent container
+#bindsym $mod+a focus parent
+
+# focus the child container
+#bindsym $mod+d focus child
+
+#========================================(WINDOW BINDS END)=======================================
+
+#=====================================(WORKSPACES AND WINDOWS)====================================
+# Workspace names
+set $ws1 "01 Main "
+set $ws2 "02 Krita "
+set $ws3 "03 Blender "
+set $ws4 "04 Web "
+set $ws5 "05 Edit  "
+set $ws6 "06 Notes "
+set $ws7 "07 Chat "
+set $ws8 "08 Eight "
+set $ws9 "09 Games "
+set $ws10 "10_th "
+
+#set $mon eDP-1-1
+#workspace $ws1 output $mon
+#workspace $ws2 output $mon
+#workspace $ws3 output $mon
+#workspace $ws4 output $mon
+#workspace $ws5 output $mon
+#workspace $ws6 output $mon
+#workspace $ws7 output $mon
+#workspace $ws8 output $mon
+#workspace $ws9 output $mon
+#workspace $ws10 output $mon
+
+
+# Assign Workspaces:
+assign [class="krita"] $ws2
+assign [class="Blender"] $ws3
+assign [class="firefox"] $ws4
+assign [class="Chromium"] $ws4
+assign [class="Brave-browser"] $ws4
+assign [class="kdenlive"] $ws5
+assign [class="md.Obsidian"] $ws6
+assign [class="discord"] $ws7
+assign [class="signal"] $ws7
+assign [class="obs"] $ws10
+assign [class="TelegramDesktop"] $ws7
+assign [class="steam"] $ws9
+assign [class="net.lutris.Lutris"] $ws9
+assign [class="tf_linux64"] $ws10
+
+
+for_window [class="tf_linux64"] fullscreen enable
+for_window [class="Blueman-manager"] floating enable, move position center
+for_window [class="Nvidia-settings"] floating enable, move position center
+for_window [class="OpenTabletDriver.UX"] floating enable, move position center
+for_window [class="gwenview"] floating enable, move position center
+for_window [class="Blender"] layout tabbed, focus
+for_window [class="krita"] focus
+for_window [class="qBittorrent"] floating enable, move position center
+for_window [class="steam_app_282440"] move to workspace $ws10 #QLive
+for_window [class="steam_app_611500"] move to workspace $ws10 #QChampions
+
+
+#assign [class="PenTablet"] $ws9
+#for_window [class="XPPenTablet"] focus_on_window_activation none
+#for_window [class="PenTablet"] floating enable
+#for_window [class="PenTablet"] urgent
+# Робити вікно NetBird плаваючим та центрувати його
+for_window [class="netbird-ui" instance="netbird-ui"] floating enable, resize set 800 600, move position center
+for_window [class="megasync"] move position center
+for_window [class="megasync"] resize set 1000 1000
+for_window [class="megasync"] floating enable 
+for_window [class="Nm-connection-editor"] floating enable, move position center
+
+
+# switch to workspace
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3; layout tabbed
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+bindsym $mod+Tab workspace back_and_forth
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+# resize window (you can also use the mouse for that)
+mode "resize" {
+        # These bindings trigger as soon as you enter the resize mode
+
+        # Pressing left will shrink the window’s width.
+        # Pressing right will grow the window’s width.
+        # Pressing up will shrink the window’s height.
+        # Pressing down will grow the window’s height.
+        bindsym j resize shrink width 10 px or 10 ppt
+        bindsym k resize grow height 10 px or 10 ppt
+        bindsym l resize shrink height 10 px or 10 ppt
+        bindsym semicolon resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape or $mod+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+#==========================(WORKSPACES AND WINDOWS END)==========================
+
+
+#===============================(BORDERS AND GAPS)===============================
+
+for_window [class="^.*"] border pixel 4
+default_border pixel 4
+
+#Activate smart borders (only when there are effectively no gaps)
+#smart_borders no_gaps
+
+#(always on start)====================================================
+
+# Gaps 
+#smart_gaps on
+#gaps inner 8
+#gaps outer 0
+
+# Activate smart borders (always)
+#smart_borders on
+# Hide_edge_borders none|vertical|horizontal|both|smart|smart_no_gaps
+hide_edge_borders smart_no_gaps
+
+#(always on end)=====================================================
+
+#=======================(BORDERS AND GAPS END)===========================
+
+
+#===============================(FONTS)==================================
+# Font for window titles. Will also be used by the bar unless a different font
+# is used in the bar {} block below.
+font pango:monospace 14
+
+# This font is widely installed, provides lots of unicode glyphs, right-to-left
+# text rendering and scalability on retina/hidpi displays (thanks to pango).
+#font pango:DejaVu Sans Mono 16
+
+#==============================(FONTS END)===============================
+
+
+#================================(COLORS)================================
+#Color themes
+# class                 border  bground text    indicator child_border
+client.focused          #4C7899 #285577 #FFFFFF #2E9EF4   #285577
+client.focused_inactive #333333 #5F676A #FFFFFF #484E50   #5F676A
+client.unfocused        #333333 #222222 #888888 #292D2E   #222222
+client.urgent           #2F343A #900000 #FFFFFF #900000   #900000
+client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
+
+client.background       #FFFFFF
+
+#===============================(COLORS END)===============================
+
+#opentablet
+exec --no-startup-id /usr/bin/otd-daemon
+
+#================================(config)===================================
+bindsym $mod+g exec --no-startup-id gedit ~/.config/i3/config
+
+# Запуск нашого скрипта моніторингу батареї
+exec --no-startup-id ~/.config/i3/battery_alert.sh

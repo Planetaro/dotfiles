@@ -1,0 +1,19 @@
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Cache
+.cache/
+**/Cache/
+**/cache/
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

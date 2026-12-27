@@ -1,0 +1,30 @@
+[opener]
+# Текстові файли
+edit = [
+    { run = 'setsid gedit "$@"', orphan = true, desc = "Gedit Editor" }
+]
+
+# Переглядач фото
+view = [
+    { run = 'setsid gwenview "$@"', orphan = true, desc = "Gwenview" }
+]
+
+# Відео плеєр
+play = [
+    { run = 'setsid vlc "$@"', orphan = true, desc = "VLC Player" }
+]
+
+# Загальне правило для решта файлів
+generic = [
+    { run = 'setsid xdg-open "$@"', orphan = true, desc = "System Default" }
+]
+
+
+[open]
+prepend_rules = [
+    { mime = "text/*", use = "edit" },
+    { mime = "image/*", use = "view" },
+    { mime = "video/*", use = "play" },
+    { mime = "*", use = "generic" }
+]
+
