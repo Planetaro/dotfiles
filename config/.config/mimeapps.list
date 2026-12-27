@@ -21,6 +21,7 @@ video/matroska=vlc.desktop;
 image/webp=org.kde.gwenview.desktop;
 inode/directory=org.kde.ark.desktop;
 image/vnd.ms-dds=ai.storyteller.artcraft-launcher.desktop;
+application/json=org.gnome.gedit.desktop;
 
 [Default Applications]
 x-scheme-handler/http=firefox.desktop

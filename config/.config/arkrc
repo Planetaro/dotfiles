@@ -1,9 +1,0 @@
-[ExtractDialog]
-DirHistory[$e]=$HOME/Downloads/,$HOME/art-p2p/backend/,$HOME/.steam/steam/steamapps/common/Team Fortress 2/tf/custom/,$HOME/.steam/steam/steamapps/common/Team Fortress 2/tf/cfg/,$HOME/.local/share/Steam/steamapps/common/Team Fortress 2/tf,$HOME/.themes/,$HOME/Documents,$HOME/Downloads,$HOME/.config/yazi/,$HOME/.config/rofi/
-
-[General]
-LockSidebar=true
-ShowSidebar=true
-
-[MainWindow]
-StatusBar=Disabled
