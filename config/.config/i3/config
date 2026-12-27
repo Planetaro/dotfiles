@@ -119,7 +119,7 @@ tiling_drag modifier titlebar
 #=====================================(PROGRAMS BINDS)=====================================
 
 # start browser
-bindsym $mod+w exec firefox
+bindsym $mod+w exec librewolf
 
 # START OBSIDIAN
 bindsym $mod+o exec obsidian
