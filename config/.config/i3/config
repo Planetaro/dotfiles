@@ -247,7 +247,7 @@ set $ws10 "10_th "
 # Assign Workspaces:
 assign [class="krita"] $ws2
 assign [class="Blender"] $ws3
-assign [class="firefox"] $ws4
+assign [class="librewolf"] $ws4
 assign [class="Chromium"] $ws4
 assign [class="Brave-browser"] $ws4
 assign [class="kdenlive"] $ws5

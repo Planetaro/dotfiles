@@ -23,6 +23,7 @@ inode/directory=org.kde.ark.desktop;
 image/vnd.ms-dds=ai.storyteller.artcraft-launcher.desktop;
 application/json=org.gnome.gedit.desktop;
 application/x-mozilla-bookmarks=org.gnome.gedit.desktop;
+application/pdf=librewolf.desktop;com.github.johnfactotum.Foliate.desktop;
 
 [Default Applications]
 x-scheme-handler/http=librewolf.desktop
@@ -38,3 +39,4 @@ application/x-extension-xht=librewolf.desktop
 video/mp4=vlc.desktop
 image/vnd.ms-dds=ai.storyteller.artcraft-launcher.desktop
 x-scheme-handler/viber=viber.desktop
+application/pdf=librewolf.desktop
