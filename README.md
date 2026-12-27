@@ -16,7 +16,7 @@ Configurations included:
 - CAVA — audio visualizer
 - Redshift — screen color temperature
 - GTK / Qt — application appearance
-- Thunar — file manager
+- Yazi — file manager
 - Other desktop-related configurations
 
 ## Installation
