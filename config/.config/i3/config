@@ -128,8 +128,7 @@ bindsym $mod+o exec obsidian
 bindsym $mod+Return exec kitty
 
 # File manager
-#bindsym $mod+e exec kitty yazi
-bindsym $mod+e exec Thunar
+bindsym $mod+e exec kitty yazi
 
 # start signal
 bindsym $mod+Shift+s exec signal-desktop
