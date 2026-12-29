@@ -1,0 +1,39 @@
+
+# Intel — встановлювати лише за наявності відповідного обладнання
+
+intel-ucode — мікрокод процесорів Intel.
+intel-media-driver — апаратне декодування та кодування відео Intel.
+libva-intel-driver — VA-API драйвер для старіших GPU Intel.
+vulkan-intel — підтримка Vulkan для Intel GPU.
+
+# AMD — встановлювати лише за наявності відповідного обладнання
+
+vulkan-radeon — підтримка Vulkan для AMD GPU.
+lib32-vulkan-radeon — 32-бітна підтримка Vulkan для AMD.
+xf86-video-amdgpu — Xorg-драйвер AMDGPU.
+xf86-video-ati — Xorg-драйвер для старіших ATI/AMD GPU.
+
+
+# NVIDIA — перевірити сумісність GPU перед встановленням
+
+nvidia-open-dkms — відкритий модуль ядра NVIDIA через DKMS.
+nvidia-utils — користувацькі бібліотеки та утиліти NVIDIA.
+lib32-nvidia-utils — 32-бітні бібліотеки NVIDIA.
+
+
+# Nouveau — альтернативний відкритий драйвер NVIDIA
+
+vulkan-nouveau — підтримка Vulkan для Nouveau.
+xf86-video-nouveau — Xorg-драйвер Nouveau.
+
+# Графічні планшети — встановлювати відповідно до моделі та обраного драйвера
+
+# Офіційні репозиторії
+dotnet-runtime-10.0 — середовище виконання .NET 10.
+
+
+# AUR — графічні планшети
+# Не встановлювати обидва драйвери одночасно без перевірки сумісності.
+
+opentabletdriver-git — відкритий драйвер графічних планшетів.
+xp-pen-tablet — драйвер для планшетів XP-Pen.
