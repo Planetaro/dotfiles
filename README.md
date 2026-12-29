@@ -48,7 +48,7 @@ Hardware packages are installed separately using predefined profiles to avoid in
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL ~/dotfiles
+git clone https://github.com/Planetaro/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
