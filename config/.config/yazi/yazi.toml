@@ -30,6 +30,10 @@ ueberzug_scale  = 1
 ueberzug_offset = [ 0, 0, 0, 0 ]
 
 [opener]
+appimage = [
+  { run = "%s", desc = "Run AppImage", orphan = true, for = "unix" },
+]
+
 edit = [
 	{ run = "gedit %s",           desc = "gedit",         for = "linux", orphan = true },
 	{ run = "${EDITOR:-vi} %s", desc = "$EDITOR",       for = "unix",  block = true },
@@ -73,6 +77,11 @@ trash = [
 ]
 
 [open]
+prepend_rules = [
+  { url = "*.AppImage", use = [ "appimage" ] },
+  { url = "*.appimage", use = [ "appimage" ] },
+]
+
 rules = [
 	# Folder
 	{ mime = "folder/*", use = [ "edit", "open", "reveal" ] },
