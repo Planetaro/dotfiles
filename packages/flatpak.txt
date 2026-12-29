@@ -1,0 +1,4 @@
+# Flatpak — застосунки, встановлені через Flatpak
+# Формат: application ID — короткий опис
+
+org.keepassxc.KeePassXC — KeePassXC, менеджер паролів із локальною зашифрованою базою даних.
